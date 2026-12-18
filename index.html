@@ -3,240 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tidy Books</title>
+<title>Tidy Books | Bookkeeping, VAT and payroll by email</title>
 <meta name="description" content="Email us your receipts. Tidy Books keeps your books, does your VAT returns and runs your payroll for about half what most Irish bookkeepers charge. First two months free.">
+<link rel="canonical" href="https://tidybooks.ie/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tidy Books">
+<meta property="og:title" content="Tidy Books | Bookkeeping, VAT and payroll by email">
+<meta property="og:description" content="Email us your receipts. Tidy Books keeps your books, does your VAT returns and runs your payroll for about half what most Irish bookkeepers charge. First two months free.">
+<meta property="og:url" content="https://tidybooks.ie/">
+<meta property="og:image" content="https://tidybooks.ie/og.png">
+<meta property="og:locale" content="en_IE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F5257">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5257'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%233FB97F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter400.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/inter500.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter600.woff2") format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/jakarta600.woff2") format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/jakarta700.woff2") format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/jakarta800.woff2") format("woff2"); }
-</style>
-<style>
-/* Layout: an inbox that tidies itself. Hero pairs a client's email with the tidy result; the rest is short, plain sections on a paper ground. */
-:root {
-  --paper: #F7F5F0;
-  --card: #FFFFFF;
-  --ink: #1E2A2F;
-  --muted: #55666B;
-  --line: #E2DED4;
-  --teal: #0F5257;
-  --teal-soft: #E3EFEF;
-  --green: #2E9E6A;
-  --green-soft: #E2F4EA;
-  --amber: #F2A541;
-  --amber-soft: #FDF0DC;
-  --on-teal: #FFFFFF;
-  --display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
-  --wrap: 1120px;
-  --radius: 14px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #121A1C; --card: #1A2427; --ink: #E9EEEC; --muted: #A3B2B4; --line: #2A3639;
-    --teal: #5DB3B5; --teal-soft: #17302F; --green: #5CCB95; --green-soft: #173126;
-    --amber: #F2B465; --amber-soft: #33281A; --on-teal: #0B1416; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #121A1C; --card: #1A2427; --ink: #E9EEEC; --muted: #A3B2B4; --line: #2A3639;
-  --teal: #5DB3B5; --teal-soft: #17302F; --green: #5CCB95; --green-soft: #173126;
-  --amber: #F2B465; --amber-soft: #33281A; --on-teal: #0B1416; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
-a { color: var(--teal); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font: 600 13px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
-section { padding-block: 72px; }
-.section-head { display: grid; gap: 12px; max-width: 640px; margin-bottom: 40px; }
-.section-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
-.section-head p { color: var(--muted); font-size: 18px; }
-
-/* buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1 var(--body); padding: 15px 22px; border-radius: 999px; text-decoration: none; border: 2px solid var(--teal); transition: transform .15s ease, background .15s ease; }
-.btn-primary { background: var(--teal); color: var(--on-teal); }
-.btn-ghost { color: var(--teal); background: transparent; }
-.btn:hover { transform: translateY(-1px); }
-
-/* header */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
-header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.logo { display: inline-flex; align-items: baseline; font: 800 25px/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-.logo .tick { display: inline-block; position: relative; }
-.logo .tick::after { content: ""; position: absolute; left: 50%; top: -3px; width: 10px; height: 6px; transform: translateX(-35%) rotate(-45deg); border-left: 3px solid var(--green); border-bottom: 3px solid var(--green); }
-.logo .dotless { font-family: var(--display); }
-nav.links { display: flex; align-items: center; gap: 26px; font-weight: 500; font-size: 15px; }
-nav.links a { color: var(--ink); text-decoration: none; }
-nav.links a:hover { color: var(--teal); }
-nav.links .btn { padding: 11px 18px; font-size: 15px; color: var(--on-teal); }
-@media (max-width: 760px) { nav.links a:not(.btn) { display: none; } }
-
-/* hero */
-.hero { padding-block: 64px 80px; }
-.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-.hero h1 { font-size: clamp(44px, 7vw, 76px); font-weight: 800; letter-spacing: -0.03em; }
-.hero h1 em { font-style: normal; color: var(--teal); position: relative; white-space: nowrap; }
-.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.08em; height: 0.14em; background: var(--green); opacity: .35; border-radius: 4px; }
-.hero .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); margin-top: 22px; max-width: 34em; }
-.hero .lede strong { color: var(--ink); font-weight: 600; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; font-weight: 500; }
-.ticks li { display: inline-flex; align-items: center; gap: 8px; }
-.ticks li::before, .check::before { content: ""; width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%232E9E6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
-
-/* hero visual: email in, tidy books out */
-.flow { position: relative; display: grid; gap: 18px; }
-.example { justify-self: end; font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.mail, .result { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 40px -24px rgba(15, 82, 87, .35); }
-.mail { padding: 18px 20px; transform: rotate(-1.2deg); margin-right: 36px; }
-.mail-head { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.mail-head b { color: var(--ink); font-weight: 600; }
-.mail-body { padding-top: 12px; font-size: 15px; }
-.attach { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px/1 var(--body); padding: 7px 10px; border-radius: 8px; background: var(--amber-soft); color: var(--ink); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); }
-.chip::before { content: ""; width: 10px; height: 12px; border-radius: 2px; background: var(--amber); }
-.arrow { justify-self: center; font: 600 13px/1 var(--body); color: var(--teal); display: flex; align-items: center; gap: 8px; }
-.arrow::before, .arrow::after { content: ""; width: 34px; height: 2px; background: var(--teal); opacity: .4; }
-.result { padding: 18px 20px; margin-left: 36px; transform: rotate(.8deg); }
-.result h3 { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.badge { font: 600 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 6px 8px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
-.rows { margin-top: 12px; display: grid; gap: 0; font-size: 14px; }
-.rows div { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.rows div:last-child { border-bottom: 0; font-weight: 600; }
-.rows span:last-child { font-family: var(--mono); font-size: 13.5px; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: no-preference) {
-  .result .rows div { animation: rowIn .5s ease both; }
-  .result .rows div:nth-child(2) { animation-delay: .15s; }
-  .result .rows div:nth-child(3) { animation-delay: .3s; }
-  .result .rows div:nth-child(4) { animation-delay: .45s; }
-  @keyframes rowIn { from { opacity: .2; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
-}
-
-/* benefits */
-.benefits { background: var(--card); border-block: 1px solid var(--line); }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.benefit { display: grid; gap: 10px; align-content: start; }
-.benefit .big { font: 800 clamp(30px, 3.4vw, 40px)/1 var(--display); color: var(--teal); letter-spacing: -0.02em; }
-.benefit h3 { font-size: 21px; font-weight: 700; }
-.benefit p { color: var(--muted); }
-
-/* steps */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
-.step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; display: grid; gap: 10px; align-content: start; }
-.step::before { counter-increment: step; content: counter(step); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: var(--on-teal); font: 800 18px/1 var(--display); }
-.step h3 { font-size: 20px; font-weight: 700; }
-.step p { color: var(--muted); font-size: 16px; }
-.step code { font-family: var(--mono); font-size: 14px; background: var(--teal-soft); color: var(--teal); padding: 2px 6px; border-radius: 6px; }
-
-/* services */
-.services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.service { padding: 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
-.service b { font-family: var(--display); font-size: 17px; }
-.service span { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-
-/* prices */
-.pricing { background: var(--teal-soft); }
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-.plan { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 26px; display: grid; gap: 16px; grid-template-rows: auto auto auto 1fr auto; }
-.plan.popular { border: 2px solid var(--teal); position: relative; }
-.plan.popular .tag { position: absolute; top: -13px; left: 24px; background: var(--teal); color: var(--on-teal); font: 600 12px/1 var(--body); letter-spacing: .05em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
-.plan h3 { font-size: 22px; font-weight: 800; }
-.plan .who { color: var(--muted); font-size: 15px; min-height: 3em; }
-.price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-.price b { font: 800 46px/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.price span { color: var(--muted); font-size: 15px; }
-.typical { font-size: 13.5px; color: var(--muted); }
-.typical s { color: var(--muted); }
-.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; align-content: start; }
-.check { display: flex; gap: 10px; align-items: flex-start; }
-.check::before { margin-top: 3px; }
-.plan .btn { justify-content: center; }
-.extras { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.extra { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; font-size: 14.5px; }
-.extra b { font-family: var(--display); font-size: 18px; font-variant-numeric: tabular-nums; }
-.small { font-size: 14px; color: var(--muted); margin-top: 22px; max-width: 70ch; }
-.offer { margin: 0 0 28px; background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius: 14px; padding: 16px 20px; display: grid; gap: 4px; }
-.offer b { font-family: var(--display); font-size: 19px; color: var(--ink); }
-.offer span { color: var(--muted); font-size: 15px; }
-.calc { margin-top: 36px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
-.calc h3 { font-size: 22px; font-weight: 800; grid-column: 1 / -1; }
-.calc .fields { display: grid; gap: 16px; align-content: start; }
-.calc label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-.calc label small { font-weight: 400; color: var(--muted); font-size: 13.5px; }
-.calc select, .calc input[type="number"] { font: 400 16px/1.4 var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); width: 100%; }
-.calc .tickbox { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 15px; }
-.calc .tickbox input { width: 20px; height: 20px; accent-color: var(--teal); }
-.calc .out { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; align-content: start; }
-.calc .out .rows { margin-top: 0; }
-.calc .total { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.calc .total b { font: 800 40px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--teal); }
-.calc .total span, .calc .note { color: var(--muted); font-size: 14.5px; }
-
-/* trust */
-.trust .grid3 { gap: 24px; }
-.panel { border-radius: var(--radius); padding: 26px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
-.panel h3 { font-size: 19px; font-weight: 700; }
-.panel p { color: var(--muted); font-size: 16px; }
-.who-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.who-tags span { padding: 9px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
-
-/* faq */
-.faq { display: grid; gap: 12px; max-width: 820px; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
-summary { cursor: pointer; list-style: none; font: 700 17.5px/1.4 var(--display); padding: 16px 0; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font: 600 22px/1 var(--body); color: var(--teal); transition: transform .2s ease; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { color: var(--muted); padding-bottom: 18px; max-width: 65ch; }
-
-/* final call */
-.final { background: var(--teal); color: var(--on-teal); text-align: left; }
-.final .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-.final h2 { font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; }
-.final p { opacity: .9; font-size: 18px; margin-top: 12px; }
-.mailbox { background: color-mix(in srgb, var(--on-teal) 10%, transparent); border: 1px solid color-mix(in srgb, var(--on-teal) 30%, transparent); border-radius: 16px; padding: 22px; display: grid; gap: 14px; }
-.mailbox .addr { font: 700 clamp(20px, 2.6vw, 26px)/1.2 var(--display); word-break: break-all; }
-.mailbox .row { display: flex; flex-wrap: wrap; gap: 10px; }
-.final .btn-primary { background: var(--on-teal); color: var(--teal); border-color: var(--on-teal); }
-.final .btn-ghost { color: var(--on-teal); border-color: color-mix(in srgb, var(--on-teal) 60%, transparent); background: transparent; font-family: var(--body); cursor: pointer; }
-.copied { font-size: 14px; min-height: 1.2em; }
-
-footer { padding-block: 36px; font-size: 14px; color: var(--muted); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
-footer a { color: var(--muted); }
-.legal { flex-basis: 100%; font-size: 13px; }
-
-@media (max-width: 900px) {
-  .hero .wrap, .final .wrap { grid-template-columns: 1fr; }
-  .grid3, .steps, .plans, .calc { grid-template-columns: 1fr; }
-  .services, .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mail { margin-right: 12px; } .result { margin-left: 12px; }
-}
-@media (max-width: 480px) {
-  section { padding-block: 52px; }
-  .services, .extras { grid-template-columns: 1fr; }
-  .hero { padding-block: 40px 56px; }
-}
-</style>
+<link rel="preload" href="fonts/jakarta800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="alternate" hreflang="ga" href="https://tidybooks.ie/gaeilge.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AccountingService", "name": "Tidy Books", "url": "https://tidybooks.ie/", "email": "hello@tidybooks.ie", "slogan": "Your books, tidied.", "image": "https://tidybooks.ie/og.png", "priceRange": "€79 to €169 a month plus VAT", "description": "Bookkeeping, VAT returns and payroll by email for Irish sole traders and small companies.", "areaServed": {"@type": "Country", "name": "Ireland"}, "parentOrganization": {"@type": "Organization", "name": "Viaclin Limited", "identifier": "820040"}}</script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header class="site">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Tidy Books home">t<span class="tick">ı</span>dybooks</a>
     <nav class="links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#prices">Prices</a>
+      <a href="guides.html">Guides</a>
       <a href="#questions">Questions</a>
+      <a class="lang" href="gaeilge.html" lang="ga" hreflang="ga">Gaeilge</a>
       <a class="btn btn-primary" href="#start">Get started</a>
     </nav>
   </div>
@@ -266,25 +61,25 @@ footer a { color: var(--muted); }
           <div class="mail-head">
             <div>From: <b>Pat, Murphy Electrical</b></div>
             <div>To: <b>accounts@tidybooks.ie</b></div>
-            <div>Subject: <b>October receipts</b></div>
+            <div>Subject: <b>December receipts</b></div>
           </div>
           <div class="mail-body">
-            Hi, here's October. Can you invoice the hotel for the rewiring too?
+            Hi, here's December. Can you invoice the hotel for the rewiring too?
             <div class="attach">
               <span class="chip">IMG_2041.jpg</span>
               <span class="chip">diesel.jpg</span>
-              <span class="chip">AIB October.csv</span>
+              <span class="chip">AIB December.csv</span>
             </div>
           </div>
         </div>
         <div class="arrow">Tidy Books</div>
         <div class="result">
-          <h3>VAT3, Sep to Oct 2026 <span class="badge">Checked</span></h3>
+          <h3>VAT3, Nov to Dec 2026 <span class="badge">Checked</span></h3>
           <div class="rows">
             <div><span>T1 VAT on sales</span><span>€202.50</span></div>
             <div><span>T2 VAT on purchases</span><span>€136.23</span></div>
             <div><span>Bank reconciled</span><span>to the cent</span></div>
-            <div><span>T3 to pay by 23 Nov</span><span>€66.27</span></div>
+            <div><span>T3 to pay by 23 Jan</span><span>€66.27</span></div>
           </div>
         </div>
       </div>
@@ -317,6 +112,16 @@ footer a { color: var(--muted); }
     </div>
   </section>
 
+  <section class="film" id="film" aria-labelledby="film-h" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">See it in 30 seconds</span>
+        <h2 id="film-h">One email in. Tidy books out.</h2>
+      </div>
+      <video id="film-short" controls preload="none" playsinline poster="og.png" data-src="video/tidybooks30.mp4"></video>
+    </div>
+  </section>
+
   <section id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head">
@@ -334,7 +139,33 @@ footer a { color: var(--muted); }
         </div>
         <div class="step">
           <h3>A bookkeeper checks it all</h3>
-          <p>A qualified bookkeeper checks every VAT return, payroll and set of accounts before it goes to Revenue. Each month you get a short summary, with ideas to cut your bills.</p>
+          <p>A qualified bookkeeper checks every VAT return, payroll and set of accounts before it is marked ready to file. Each month you get a short summary, with ideas to cut your bills.</p>
+        </div>
+      </div>
+      <div class="film" id="film-long-wrap" style="margin-top: 32px" hidden>
+        <h3 class="subhead" style="margin: 0 0 14px">Watch the three minute tour</h3>
+        <video id="film-long" controls preload="none" playsinline poster="og.png" data-src="video/tidybooks3min.mp4"></video>
+      </div>
+      <div class="twocol" style="margin-top: 32px">
+        <div class="panel">
+          <h3>What to send us</h3>
+          <ul>
+            <li class="check">Receipts and invoices for what you buy: a photo will do</li>
+            <li class="check">Copies of what you sell, or tell us who to bill</li>
+            <li class="check">Your bank statement each month, as a file from online banking</li>
+            <li class="check">Any letter from Revenue or the CRO, the day it arrives</li>
+          </ul>
+          <a class="more" href="whattosend.html">The full checklist</a>
+        </div>
+        <div class="panel">
+          <h3>Switching from another bookkeeper</h3>
+          <ol>
+            <li>Email us. We reply with your price within two business days.</li>
+            <li>We send a letter of engagement and check your ID, as the law requires.</li>
+            <li>We give you a short handover note to send to your current bookkeeper.</li>
+            <li>We start from an agreed date, so nothing is recorded twice or missed.</li>
+          </ol>
+          <a class="more" href="switching.html">How switching works</a>
         </div>
       </div>
     </div>
@@ -384,12 +215,12 @@ footer a { color: var(--muted); }
             <li class="check">Year-end accounts</li>
             <li class="check">Your Form 11 tax return</li>
           </ul>
-          <a class="btn btn-ghost" href="#start">Choose Tidy Start</a>
+          <a class="btn btn-ghost" href="#start" data-plan="start">Choose Tidy Start</a>
         </div>
         <div class="plan popular">
-          <span class="tag">Most popular</span>
+          <span class="tag">Trades, cafés and B&amp;Bs</span>
           <h3>Tidy VAT</h3>
-          <p class="who">Sole traders registered for VAT, such as trades, cafés and B&amp;Bs</p>
+          <p class="who">Sole traders registered for VAT</p>
           <div>
             <div class="price"><b>€119</b><span>a month</span></div>
             <p class="typical">Typical price in Ireland <s>€251</s>*</p>
@@ -400,7 +231,7 @@ footer a { color: var(--muted); }
             <li class="check">Every VAT3 return and the annual RTD</li>
             <li class="check">Monthly summary with ideas to cut your bills</li>
           </ul>
-          <a class="btn btn-primary" href="#start">Choose Tidy VAT</a>
+          <a class="btn btn-primary" href="#start" data-plan="vat">Choose Tidy VAT</a>
         </div>
         <div class="plan">
           <h3>Tidy Company</h3>
@@ -415,7 +246,7 @@ footer a { color: var(--muted); }
             <li class="check">Year-end accounts and your CT1</li>
             <li class="check">CRO annual return (B1) prepared</li>
           </ul>
-          <a class="btn btn-ghost" href="#start">Choose Tidy Company</a>
+          <a class="btn btn-ghost" href="#start" data-plan="company">Choose Tidy Company</a>
         </div>
       </div>
       <div class="extras">
@@ -423,6 +254,12 @@ footer a { color: var(--muted); }
         <div class="extra"><b>€25</b>a month for RCT</div>
         <div class="extra"><b>€15</b>per extra 25 transactions</div>
         <div class="extra"><b>€49</b>per month of catch-up if you're behind</div>
+      </div>
+      <h3 class="subhead">Three worked examples</h3>
+      <div class="examples">
+        <div class="eg"><b>Electrician, VAT registered, with RCT</b>Tidy VAT €119 plus RCT €25<span class="sum">€144 <small>a month plus VAT</small></span></div>
+        <div class="eg"><b>Café with four staff</b>Tidy VAT €119 plus payroll for four at €15 each<span class="sum">€179 <small>a month plus VAT</small></span></div>
+        <div class="eg"><b>Company with one director on payroll</b>Tidy Company €169 plus payroll for one at €15<span class="sum">€184 <small>a month plus VAT</small></span></div>
       </div>
       <p class="small">Prices exclude VAT at 23%. *Typical prices are the midpoint of published fees for the same work from Irish bookkeeping and accountancy firms, November 2026.</p>
 
@@ -456,10 +293,11 @@ footer a { color: var(--muted); }
           <div class="total"><b id="c-total">€119</b><span>a month plus VAT (<span id="c-inc">€146.37</span> with VAT)</span></div>
           <p class="note" id="c-free">Your first two months of Tidy Books fees are free.</p>
           <p class="note" id="c-catchnote" hidden></p>
-          <a class="btn btn-primary" id="c-mail" href="mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books">Email us to get started</a>
+          <a class="btn btn-primary" id="c-mail" href="mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books">Email me this quote</a>
+          <a class="more" href="#start">Or use the short form below</a>
         </div>
       </div>
-      <p class="small">The calculator gives a guide price, excluding VAT at 23% unless shown. A transaction is a line on your bank statement. We confirm your price in writing before you start.</p>
+      <p class="small">The calculator gives a guide price, excluding VAT at 23% unless shown. A transaction is a line on your bank statement. We confirm your price in writing before you start. <a href="priceguide.html">Print the price guide</a>.</p>
     </div>
   </section>
 
@@ -472,22 +310,34 @@ footer a { color: var(--muted); }
       <div class="grid3">
         <div class="panel">
           <h3>A person checks everything</h3>
-          <p>Nothing goes to Revenue until a qualified bookkeeper has checked it. Technology does the typing; people sign off.</p>
+          <p>No return is marked ready to file until a qualified bookkeeper has checked it. Technology does the typing; people sign off.</p>
         </div>
         <div class="panel">
           <h3>Your records stay private</h3>
-          <p>Your documents are read on our own computers in Kerry, not by outside AI services. We never sell or share your data.</p>
+          <p>Your documents are read on our own computers in Kerry, not by outside AI services. Email reaches us through Microsoft 365. We never sell your data or use it for advertising.</p>
         </div>
         <div class="panel">
           <h3>Irish, and local</h3>
           <p>Based in West Kerry and working with businesses all over Ireland. We know Irish VAT, payroll and Revenue inside out.</p>
         </div>
+        <div class="panel">
+          <h3>Qualified bookkeepers</h3>
+          <p>Every VAT return, payroll and set of accounts is checked and signed off by a qualified bookkeeper before you see it. If a figure needs a second look, a person takes it.</p>
+        </div>
+        <div class="panel">
+          <h3>Insured</h3>
+          <p>Tidy Books holds professional indemnity insurance for the bookkeeping, VAT and payroll work we do for you.</p>
+        </div>
+        <div class="panel">
+          <h3>Every email checked for fraud</h3>
+          <p>Each email is screened for scam signs, such as a request to change bank details. Anything suspicious is held back and read by a person.</p>
+        </div>
       </div>
       <div style="margin-top: 40px">
         <p class="eyebrow" style="margin-bottom: 6px">Built for</p>
         <div class="who-tags">
-          <span>Electricians and plumbers</span><span>Builders and trades</span><span>Cafés and restaurants</span>
-          <span>B&amp;Bs and guesthouses</span><span>Shops</span><span>Consultants</span><span>Small limited companies</span>
+          <a href="trades.html">Electricians and plumbers</a><a href="trades.html">Builders and trades</a><a href="hospitality.html">Cafés and restaurants</a>
+          <a href="hospitality.html">B&amp;Bs and guesthouses</a><a href="hospitality.html">Shops</a><a href="estateagents.html">Estate agents</a><span>Consultants</span><a href="companies.html">Small limited companies</a>
         </div>
       </div>
     </div>
@@ -514,7 +364,7 @@ footer a { color: var(--muted); }
         </details>
         <details>
           <summary>Who files my returns with Revenue?</summary>
-          <p>We prepare every return and a qualified bookkeeper checks it. We'll agree with you at the start whether we file it on ROS for you or you file it yourself.</p>
+          <p>We prepare every return and a qualified bookkeeper checks it. You then file it on ROS yourself, with a short note from us showing each step, or we file it for you once Revenue has linked us to your tax record as your agent. We agree which at the start.</p>
         </details>
         <details>
           <summary>Why do you need my ID?</summary>
@@ -525,8 +375,24 @@ footer a { color: var(--muted); }
           <p>Your Tidy Books fees for your first two months: your plan, payroll, RCT and any year-end work we do in those months. Catch-up work on earlier months is €49 per month of records. Tax you owe, CRO filing fees and other outside costs stay with you. There is no commitment: if Tidy Books is not for you, tell us before the third month starts.</p>
         </details>
         <details>
+          <summary>How do you stop email fraud?</summary>
+          <p>We check every email for signs of fraud, such as a request to change bank details or to send your records somewhere new. An email that fails these checks is held back and read by a person before anything happens. We never act on a change of bank details from an email alone.</p>
+        </details>
+        <details>
+          <summary>Are you insured?</summary>
+          <p>Yes. Tidy Books holds professional indemnity insurance for the work we do for you.</p>
+        </details>
+        <details>
+          <summary>What if I'm not happy with something?</summary>
+          <p>Email <a href="mailto:hello@tidybooks.ie?subject=Complaint">hello@tidybooks.ie</a> with the word Complaint in the subject line. A person, not software, reads and answers every complaint, within two business days.</p>
+        </details>
+        <details>
+          <summary>How do I switch from my current bookkeeper?</summary>
+          <p>Email us and we take it from there: a letter of engagement, an ID check, and a short handover note for you to send to your current bookkeeper. <a href="switching.html">See how switching works</a>.</p>
+        </details>
+        <details>
           <summary>Can I leave?</summary>
-          <p>Any time, with a month's notice. There is no contract to sign up to, and we'll hand over your records in full.</p>
+          <p>Any time, with a month's notice. There is no long-term contract, and we'll hand over your records in full. <a href="terms.html">Read our terms in plain words</a>.</p>
         </details>
       </div>
     </div>
@@ -536,12 +402,30 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div>
         <h2 id="start-h">Ready for tidy books?</h2>
-        <p>Email us your name, your business and about how many receipts you have each month. We'll reply within two business days (Monday to Friday, except public holidays) with your price and how to get started. Your first two months are free.</p>
+        <p>Tell us your name and your business. We'll reply within two business days (Monday to Friday, except public holidays) with your price and how to get started. Your first two months are free.</p>
       </div>
       <div class="mailbox">
+        <form class="enquiry" id="enquiry" novalidate>
+          <label for="e-name">Your name
+            <input id="e-name" type="text" autocomplete="name" maxlength="80">
+          </label>
+          <label for="e-biz">Your business
+            <input id="e-biz" type="text" autocomplete="organization" maxlength="100">
+          </label>
+          <label for="e-note">Anything else we should know <span style="font-weight:400">(optional)</span>
+            <textarea id="e-note" maxlength="600"></textarea>
+          </label>
+          <p class="summary" id="e-summary" aria-live="polite"></p>
+          <div class="send">
+            <a class="btn btn-primary" id="e-mail" href="mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books">Send from my email app</a>
+            <a class="btn btn-ghost" id="e-gmail" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;to=hello@tidybooks.ie">Gmail</a>
+            <a class="btn btn-ghost" id="e-outlook" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=hello@tidybooks.ie">Outlook.com</a>
+            <button class="btn btn-ghost" id="e-copy" type="button">Copy message</button>
+          </div>
+        </form>
+        <span class="or">This form writes the email for you. Nothing is sent until you press send in your own email. Or write to us at:</span>
         <span class="addr" id="addr">hello@tidybooks.ie</span>
         <div class="row">
-          <a class="btn btn-primary" href="mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books">Email us</a>
           <button class="btn btn-ghost" id="copy" type="button">Copy address</button>
         </div>
         <span class="copied" id="copied" aria-live="polite"></span>
@@ -550,10 +434,13 @@ footer a { color: var(--muted); }
   </section>
 </main>
 
+
+<div class="stickycta" id="stickycta"><a class="btn btn-primary" href="#start">Get started: two months free</a></div>
+
 <footer>
   <div class="wrap">
     <span>Tidy Books · West Kerry · <a href="mailto:hello@tidybooks.ie">hello@tidybooks.ie</a></span>
-    <span><a href="privacy.html">Privacy notice</a></span>
+    <span class="foot-links"><a href="guides.html">Guides</a><a href="priceguide.html">Price guide</a><a href="terms.html">Terms in plain words</a><a href="privacy.html">Privacy notice</a><a href="gaeilge.html" lang="ga">Gaeilge</a></span>
     <span class="legal">Tidy Books is a trading name of Viaclin Limited, registered in Ireland, company number 820040. Registered office: Fenero, Block D, Tyrrelstown Plaza, Dublin 15, D15 K4PY. VAT number IE4754731LH. Director: Stephen Quinn.</span>
   </div>
 </footer>
@@ -597,14 +484,60 @@ footer a { color: var(--muted); }
         note.hidden = false;
         note.textContent = "Catch-up: " + catchup + (catchup === 1 ? " month" : " months") + " of records at €49 each, " + euro.format(catchup * 49) + " plus VAT, charged once. Catch-up is not part of the free months.";
       } else { note.hidden = true; note.textContent = ""; }
-      var body = "Hello Tidy Books,%0D%0A%0D%0AI used your calculator: " + encodeURIComponent(p.name) + ", about " + lines + " bank lines a month, " + staff + " on payroll" + (rct ? ", RCT" : "") + (catchup ? ", " + catchup + " months behind" : "") + ".%0D%0A%0D%0AMy name and business:%0D%0A";
-      document.getElementById("c-mail").href = "mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books&body=" + body;
+      var price = euro.format(total).replace(/\.00$/, "");
+      window.tidyQuote = p.name + ", about " + lines + " bank lines a month, " + staff + " on payroll" + (rct ? ", RCT" : "") + (catchup ? ", " + catchup + (catchup === 1 ? " month" : " months") + " behind" : "") + ". Guide price " + price + " a month plus VAT.";
+      var body = "Hello Tidy Books,\r\n\r\nI used your calculator: " + window.tidyQuote + "\r\n\r\nMy name and business:\r\n";
+      document.getElementById("c-mail").href = "mailto:hello@tidybooks.ie?subject=Getting%20started%20with%20Tidy%20Books&body=" + encodeURIComponent(body);
+      if (window.tidyEnquiry) window.tidyEnquiry();
     }
     ["c-plan", "c-lines", "c-staff", "c-rct", "c-catch"].forEach(function (id) {
       var el = document.getElementById(id);
       el.addEventListener("input", update); el.addEventListener("change", update);
     });
     update();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function (el) {
+      el.addEventListener("click", function () { document.getElementById("c-plan").value = el.getAttribute("data-plan"); update(); });
+    });
+  })();
+  (function () {
+    var subject = "Getting started with Tidy Books";
+    function val(id) { return document.getElementById(id).value.replace(/\s+/g, " ").trim(); }
+    function message() {
+      var note = document.getElementById("e-note").value.trim();
+      return "Hello Tidy Books,\r\n\r\nName: " + val("e-name") + "\r\nBusiness: " + val("e-biz") + "\r\nFrom your calculator: " + (window.tidyQuote || "") + (note ? "\r\n\r\n" + note : "") + "\r\n";
+    }
+    window.tidyEnquiry = function () {
+      var m = encodeURIComponent(message()), s = encodeURIComponent(subject);
+      document.getElementById("e-summary").innerHTML = "";
+      var sum = document.getElementById("e-summary");
+      sum.appendChild(document.createTextNode("We'll include: " + (window.tidyQuote || "") + " "));
+      var change = document.createElement("a"); change.href = "#calculator"; change.textContent = "Change"; sum.appendChild(change);
+      document.getElementById("e-mail").href = "mailto:hello@tidybooks.ie?subject=" + s + "&body=" + m;
+      document.getElementById("e-gmail").href = "https://mail.google.com/mail/?view=cm&to=hello@tidybooks.ie&su=" + s + "&body=" + m;
+      document.getElementById("e-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=hello@tidybooks.ie&subject=" + s + "&body=" + m;
+    };
+    ["e-name", "e-biz", "e-note"].forEach(function (id) { document.getElementById(id).addEventListener("input", window.tidyEnquiry); });
+    document.getElementById("enquiry").addEventListener("submit", function (e) { e.preventDefault(); });
+    document.getElementById("e-copy").addEventListener("click", function () {
+      var out = document.getElementById("copied");
+      try { navigator.clipboard.writeText("To: hello@tidybooks.ie\r\nSubject: " + subject + "\r\n\r\n" + message()).then(function () { out.textContent = "Message copied. Paste it into a new email to hello@tidybooks.ie."; }, function () { out.textContent = "Could not copy. Please write to hello@tidybooks.ie."; }); }
+      catch (e) { out.textContent = "Could not copy. Please write to hello@tidybooks.ie."; }
+    });
+    window.tidyEnquiry();
+  })();
+  (function () {
+    var bar = document.getElementById("stickycta"), target = document.getElementById("start");
+    if (bar && target && "IntersectionObserver" in window) {
+      document.body.classList.add("has-sticky");
+      new IntersectionObserver(function (entries) { bar.classList.toggle("away", entries[0].isIntersecting); }).observe(target);
+    }
+    [["film-short", "film"], ["film-long", "film-long-wrap"]].forEach(function (pair) {
+      var v = document.getElementById(pair[0]), box = document.getElementById(pair[1]);
+      if (!v || !window.fetch) return;
+      fetch(v.getAttribute("data-src"), { method: "HEAD" }).then(function (r) {
+        if (r.ok && /video/.test(r.headers.get("content-type") || "")) { v.src = v.getAttribute("data-src"); box.hidden = false; }
+      }).catch(function () {});
+    });
   })();
   document.getElementById("copy").addEventListener("click", function () {
     var out = document.getElementById("copied");
