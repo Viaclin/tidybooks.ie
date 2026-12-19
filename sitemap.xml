@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tidybooks.ie/</loc></url>
-  <url><loc>https://tidybooks.ie/privacy.html</loc></url>
+  <url><loc>https://tidybooks.ie/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/trades.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/hospitality.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/companies.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/estateagents.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/guides.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/taxdates2027.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/vatregistration.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/rctrates.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/whattosend.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/behind.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/switching.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/priceguide.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/terms.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/privacy.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tidybooks.ie/gaeilge.html</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
