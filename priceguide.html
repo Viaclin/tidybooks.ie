@@ -32,8 +32,29 @@
       <a class="lang" href="gaeilge.html" lang="ga" hreflang="ga">Gaeilge</a>
       <a class="btn btn-primary" href="index.html#start">Get started</a>
     </nav>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mobilemenu">Menu</button>
   </div>
+  <nav class="mobilemenu" id="mobilemenu" aria-label="Main" hidden>
+    <div class="wrap">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#prices" aria-current="page">Prices</a>
+      <a href="guides.html">Guides</a>
+      <a href="index.html#questions">Questions</a>
+      <a class="lang" href="gaeilge.html" lang="ga" hreflang="ga">Gaeilge</a>
+      <a href="priceguide.html">Price guide</a>
+      <a href="terms.html">Terms in plain words</a>
+    </div>
+  </nav>
 </header>
+<script>
+  (function () {
+    var b = document.getElementById("menubtn"), m = document.getElementById("mobilemenu");
+    function set(open) { m.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); }
+    b.addEventListener("click", function () { set(m.hidden); });
+    m.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  })();
+</script>
 <main id="top">
   <section class="pagehero" style="padding-bottom: 20px">
     <div class="wrap">

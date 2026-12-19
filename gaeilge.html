@@ -31,8 +31,25 @@
       <a class="lang" href="index.html" lang="en" hreflang="en">English</a>
       <a class="btn btn-primary" href="#tosu">Tosaigh</a>
     </nav>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mobilemenu">Roghchlár</button>
   </div>
+  <nav class="mobilemenu" id="mobilemenu" aria-label="Príomh" hidden>
+    <div class="wrap">
+      <a href="index.html#how">Conas a oibríonn sé</a>
+      <a href="index.html#prices">Praghsanna</a>
+      <a class="lang" href="index.html" lang="en" hreflang="en">English</a>
+    </div>
+  </nav>
 </header>
+<script>
+  (function () {
+    var b = document.getElementById("menubtn"), m = document.getElementById("mobilemenu");
+    function set(open) { m.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); }
+    b.addEventListener("click", function () { set(m.hidden); });
+    m.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  })();
+</script>
 <main id="top">
   <section class="pagehero">
     <div class="wrap">

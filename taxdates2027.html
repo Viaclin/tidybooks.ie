@@ -32,8 +32,29 @@
       <a class="lang" href="gaeilge.html" lang="ga" hreflang="ga">Gaeilge</a>
       <a class="btn btn-primary" href="index.html#start">Get started</a>
     </nav>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="mobilemenu">Menu</button>
   </div>
+  <nav class="mobilemenu" id="mobilemenu" aria-label="Main" hidden>
+    <div class="wrap">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#prices">Prices</a>
+      <a href="guides.html" aria-current="page">Guides</a>
+      <a href="index.html#questions">Questions</a>
+      <a class="lang" href="gaeilge.html" lang="ga" hreflang="ga">Gaeilge</a>
+      <a href="priceguide.html">Price guide</a>
+      <a href="terms.html">Terms in plain words</a>
+    </div>
+  </nav>
 </header>
+<script>
+  (function () {
+    var b = document.getElementById("menubtn"), m = document.getElementById("mobilemenu");
+    function set(open) { m.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); }
+    b.addEventListener("click", function () { set(m.hidden); });
+    m.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  })();
+</script>
 <main id="top">
   <section class="pagehero">
     <div class="wrap">
@@ -47,14 +68,14 @@
       <div class="prose">
         <h2>VAT3 returns, every two months</h2>
         <div class="tablewrap"><table class="table">
-          <tr><th>VAT period</th><th>On paper</th><th>File and pay on ROS</th></tr>
-          <tr><td>November and December 2026</td><td>19 January 2027</td><td>23 January 2027</td></tr>
-          <tr><td>January and February 2027</td><td>19 March</td><td>23 March</td></tr>
-          <tr><td>March and April</td><td>19 May</td><td>23 May</td></tr>
-          <tr><td>May and June</td><td>19 July</td><td>23 July</td></tr>
-          <tr><td>July and August</td><td>19 September</td><td>23 September</td></tr>
-          <tr><td>September and October</td><td>19 November</td><td>23 November</td></tr>
-          <tr><td>November and December</td><td>19 January 2028</td><td>23 January 2028</td></tr>
+          <tr><th>VAT period</th><th>On paper</th><th>On ROS</th></tr>
+          <tr><td>Nov and Dec 2026</td><td>19 January 2027</td><td>23 January 2027</td></tr>
+          <tr><td>Jan and Feb 2027</td><td>19 March</td><td>23 March</td></tr>
+          <tr><td>Mar and Apr</td><td>19 May</td><td>23 May</td></tr>
+          <tr><td>May and Jun</td><td>19 July</td><td>23 July</td></tr>
+          <tr><td>Jul and Aug</td><td>19 September</td><td>23 September</td></tr>
+          <tr><td>Sep and Oct</td><td>19 November</td><td>23 November</td></tr>
+          <tr><td>Nov and Dec 2027</td><td>19 January 2028</td><td>23 January 2028</td></tr>
         </table></div>
         <p>The annual Return of Trading Details (RTD) is due by the 23rd of the month after your VAT accounting year ends.</p>
         <h2>Payroll</h2>
