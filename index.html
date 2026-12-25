@@ -552,8 +552,7 @@
       document.body.classList.add("has-sticky");
       new IntersectionObserver(function (entries) { bar.classList.toggle("away", entries[0].isIntersecting); }).observe(target);
     }
-    /* Films hidden until re-cut: both still show the old "typical price" and "about half" claims. */
-    [].forEach(function (pair) {
+    [["film-short", "film"], ["film-long", "film-long-wrap"]].forEach(function (pair) {
       var v = document.getElementById(pair[0]), box = document.getElementById(pair[1]);
       if (!v || !window.fetch) return;
       fetch(v.getAttribute("data-src"), { method: "HEAD" }).then(function (r) {
