@@ -461,7 +461,7 @@
 <footer>
   <div class="wrap">
     <span>Tidy Books · West Kerry · <a href="mailto:hello@tidybooks.ie">hello@tidybooks.ie</a></span>
-    <span class="foot-links"><a href="guides.html">Guides</a><a href="priceguide.html">Price guide</a><a href="terms.html">Terms in plain words</a><a href="privacy.html">Privacy notice</a><a href="gaeilge.html" lang="ga">Gaeilge</a></span>
+    <span class="foot-links"><a href="guides.html">Guides</a><a href="priceguide.html">Price guide</a><a href="terms.html">Terms in plain words</a><a href="accountants.html">For accountants</a><a href="privacy.html">Privacy notice</a><a href="gaeilge.html" lang="ga">Gaeilge</a></span>
     <span class="legal">Tidy Books is a trading name of Viaclin Limited, registered in Ireland, company number 820040. Registered office: Fenero, Block D, Tyrrelstown Plaza, Dublin 15, D15 K4PY. VAT number IE4754731LH.</span>
   </div>
 </footer>
@@ -552,7 +552,8 @@
       document.body.classList.add("has-sticky");
       new IntersectionObserver(function (entries) { bar.classList.toggle("away", entries[0].isIntersecting); }).observe(target);
     }
-    [["film-short", "film"], ["film-long", "film-long-wrap"]].forEach(function (pair) {
+    /* Films hidden until re-cut: both still show the old "typical price" and "about half" claims. */
+    [].forEach(function (pair) {
       var v = document.getElementById(pair[0]), box = document.getElementById(pair[1]);
       if (!v || !window.fetch) return;
       fetch(v.getAttribute("data-src"), { method: "HEAD" }).then(function (r) {
